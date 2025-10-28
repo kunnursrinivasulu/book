@@ -1,0 +1,41 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+<zk>
+	<window title="booksearch" border="normal" width="100%" id="w1" 
+		apply="com.pg.zk.book.Booksearchcontrol">
+		<button id="bSearch">search</button>
+		<hbox width="100%">
+			<textbox id="tSearchBox" />
+			<listbox id="itemList" emptyMessage="no items to found" mold="paging" pageSize="3" >
+				<listhead>
+					<listheader label="Id" />
+					<listheader label="Book Name" />
+					<listheader label="Author Name" />
+					<listheader label="Year" />
+					<listheader label="Price" />
+					<listheader label="Description" />
+				</listhead>
+
+				<template name="model">
+					<listitem>
+						<listcell label="${each.bookid}"/>
+						<listcell label="${each.bookname}"/>
+						<listcell label="${each.authorname}"/>
+						<listcell label="${each.year}"/>
+						<listcell label="${each.price}"/>
+						<listcell label="${each.description}"/>
+					
+					</listitem>
+				</template>
+			</listbox>
+			<hbox style="margin-top:20px" hflex="1">
+				 <image id="img"></image>  
+				 
+				<vbox>
+					<label id="l1" /> <separator></separator>
+					<label id="l2" /><separator></separator>
+					<label id="l3" /><separator></separator>
+				</vbox>
+			</hbox>
+		</hbox>
+	</window>
+</zk>
